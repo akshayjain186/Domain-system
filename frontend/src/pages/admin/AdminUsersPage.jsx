@@ -30,11 +30,13 @@ export default function AdminUsersPage() {
 
   const [createForm, setCreateForm] = useState({ name: '', email: '', password: '', role: 'user' });
   const [saving, setSaving] = useState(false);
+  const [showCreatePassword, setShowCreatePassword] = useState(false);
 
   const [editOpen, setEditOpen] = useState(false);
   const [editUser, setEditUser] = useState(null);
   const [editForm, setEditForm] = useState({ name: '', email: '', role: 'user', password: '' });
   const [editSaving, setEditSaving] = useState(false);
+  const [showEditPassword, setShowEditPassword] = useState(false);
 
   const [assignOpen, setAssignOpen] = useState(false);
   const [assignUser, setAssignUser] = useState(null);
@@ -239,12 +241,21 @@ export default function AdminUsersPage() {
             </div>
             <div>
               <label className="text-sm font-medium">Password</label>
-              <input
-                className="mt-1 w-full rounded-xl border px-3 py-2"
-                type="password"
-                value={createForm.password}
-                onChange={(e) => setCreateForm((p) => ({ ...p, password: e.target.value }))}
-              />
+              <div className="relative mt-1">
+                <input
+                  className="w-full rounded-xl border px-3 py-2 pr-20"
+                  type={showCreatePassword ? 'text' : 'password'}
+                  value={createForm.password}
+                  onChange={(e) => setCreateForm((p) => ({ ...p, password: e.target.value }))}
+                />
+                <button
+                  type="button"
+                  className="absolute inset-y-0 right-2 my-auto rounded-lg px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                  onClick={() => setShowCreatePassword((v) => !v)}
+                >
+                  {showCreatePassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
             </div>
 
             <button
@@ -370,13 +381,22 @@ export default function AdminUsersPage() {
           </div>
           <div>
             <label className="text-sm font-medium">New password (optional)</label>
-            <input
-              className="mt-1 w-full rounded-xl border px-3 py-2"
-              type="password"
-              value={editForm.password}
-              onChange={(e) => setEditForm((p) => ({ ...p, password: e.target.value }))}
-              placeholder="Leave blank to keep current"
-            />
+            <div className="relative mt-1">
+              <input
+                className="w-full rounded-xl border px-3 py-2 pr-20"
+                type={showEditPassword ? 'text' : 'password'}
+                value={editForm.password}
+                onChange={(e) => setEditForm((p) => ({ ...p, password: e.target.value }))}
+                placeholder="Leave blank to keep current"
+              />
+              <button
+                type="button"
+                className="absolute inset-y-0 right-2 my-auto rounded-lg px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                onClick={() => setShowEditPassword((v) => !v)}
+              >
+                {showEditPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
           </div>
 
           <div className="flex justify-end">

@@ -7,6 +7,7 @@ export default function LoginPage() {
   const { user, login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState({ type: 'info', message: '' });
 
@@ -69,13 +70,22 @@ export default function LoginPage() {
               </div>
               <div>
                 <label className="text-sm font-medium">Password</label>
-                <input
-                  className="mt-1 w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-slate-900"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                />
+                <div className="relative mt-1">
+                  <input
+                    className="w-full rounded-xl border px-3 py-2 pr-20 outline-none focus:ring-2 focus:ring-slate-900"
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                  />
+                  <button
+                    type="button"
+                    className="absolute inset-y-0 right-2 my-auto rounded-lg px-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                    onClick={() => setShowPassword((v) => !v)}
+                  >
+                    {showPassword ? 'Hide' : 'Show'}
+                  </button>
+                </div>
               </div>
 
               <button
